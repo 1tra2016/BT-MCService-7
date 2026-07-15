@@ -1,0 +1,27 @@
+
+server:
+    port: 8081
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+    instance-id: localhost:${server.port}
+spring:
+    application:
+        name: patient-service
+    datasource:
+        driver-class-name: org.postgresql.Driver
+        password: 12345
+        url: jdbc:postgresql://localhost:5432/user_db
+        username: postgres
+    jpa:
+        database-platform: org.hibernate.dialect.PostgreSQLDialect
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                format_sql: true
+        show-sql: true
